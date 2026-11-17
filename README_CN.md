@@ -12,7 +12,7 @@
 [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.x-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
-[English](README.md) · [简体中文](README_CN.md)
+[English](README.md) · [简体中文](README_CN.md) · [在线演示](https://sestid.github.io/Sestid-Canvas/) · [报告问题](https://github.com/Sestid/Sestid-Canvas/issues)
 
 </div>
 
@@ -74,8 +74,8 @@ AI Canvas 是一个专业级的 AI 创作工作台，提供可视化的节点编
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/yourusername/ai-canvas.git
-cd ai-canvas
+git clone https://github.com/Sestid/Sestid-Canvas.git
+cd Sestid-Canvas
 
 # 2. 安装依赖
 npm install
@@ -414,7 +414,7 @@ chore: 构建/工具链相关
 
 如有问题或建议，欢迎通过以下方式联系：
 
-- **GitHub Issues**: [提交问题](https://github.com/yourusername/ai-canvas/issues)
+- **GitHub Issues**: [提交问题](https://github.com/Sestid/Sestid-Canvas/issues)
 - **Email**: your.email@example.com
 
 ---
