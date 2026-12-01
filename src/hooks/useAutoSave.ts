@@ -1,18 +1,42 @@
-import { useEffect, useRef } from 'react';
-import { canvasStore } from '@/stores/canvasStore';
-
-export const useAutoSave = (interval = 30000) => {
-  const timerRef = useRef<NodeJS.Timeout>();
-
+import { useEffect } from "react";
+import { reaction } from "mobx";
+import { canvasStore } from "@/stores/canvasStore";
+export const useAutoSave = () => {
   useEffect(() => {
-    timerRef.current = setInterval(() => {
-      canvasStore.saveToStorage();
-    }, interval);
-
-    return () => {
-      if (timerRef.current) {
-        clearInterval(timerRef.current);
+    let timer: ReturnType<typeof setTimeout>;
+    const dispose = reaction(
+      () => [canvasStore.revision, canvasStore.isReady],
+      () => {
+        if (!canvasStore.isReady) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          void canvasStore.saveToStorage().catch(() => {});
+        }, 800);
+      },
+    );
+    const save = () => {
+      if (canvasStore.isReady && canvasStore.dirty)
+        void canvasStore.saveToStorage().catch(() => {});
+    };
+    const warn = (event: BeforeUnloadEvent) => {
+      if (canvasStore.dirty) {
+        save();
+        event.preventDefault();
+        event.returnValue = "";
       }
     };
-  }, [interval]);
+    window.addEventListener("beforeunload", warn);
+    window.addEventListener("pagehide", save);
+    const visibility = () => {
+      if (document.visibilityState === "hidden") save();
+    };
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      dispose();
+      clearTimeout(timer);
+      window.removeEventListener("beforeunload", warn);
+      window.removeEventListener("pagehide", save);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, []);
 };

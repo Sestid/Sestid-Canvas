@@ -1,26 +1,45 @@
-import { Node, Edge } from '@xyflow/react';
+import type { Node, Edge } from "@xyflow/react";
 
-export type NodeType = 'text' | 'image' | 'video' | 'audio' | 'script' | 'tool';
-
-export interface BaseNodeData {
+export type NodeType =
+  | "text"
+  | "image"
+  | "video"
+  | "audio"
+  | "script"
+  | "tool"
+  | "scene"
+  | "role"
+  | "prop"
+  | "storyboard"
+  | "video-merge"
+  | "3d-scene"
+  | "group"
+  | "asset-group";
+export interface Shot {
+  id: string;
+  title: string;
+  description: string;
+  dialogue: string;
+  duration: number;
+  camera: string;
+}
+export interface MediaVersion {
+  id: string;
+  url: string;
+  name: string;
+  createdAt: number;
+}
+export interface CustomNodeData extends Record<string, unknown> {
+  type: NodeType;
   label: string;
-  status?: 'idle' | 'processing' | 'completed' | 'error';
+  status?: "idle" | "processing" | "completed" | "error";
   createdAt: number;
   updatedAt: number;
-}
-
-export interface TextNodeData extends BaseNodeData {
-  type: 'text';
   prompt?: string;
   model?: string;
   output?: string;
   customText?: string;
-  activeTab?: 'generate' | 'custom';
-}
-
-export interface ImageNodeData extends BaseNodeData {
-  type: 'image';
-  prompt?: string;
+  activeTab?: "generate" | "custom";
   style?: string;
   aspectRatio?: string;
   resolution?: string;
@@ -28,50 +47,38 @@ export interface ImageNodeData extends BaseNodeData {
   verticalAngle?: number;
   focalLength?: number;
   imageUrl?: string;
-}
-
-export interface VideoNodeData extends BaseNodeData {
-  type: 'video';
-  mode?: 'text-to-video' | 'frame-to-video';
-  prompt?: string;
-  imageUrl?: string;
-  aspectRatio?: string;
-  resolution?: string;
+  videoUrl?: string;
+  audioUrl?: string;
+  fileName?: string;
+  mode?: "text-to-video" | "frame-to-video";
   duration?: number;
   enableAudio?: boolean;
   cameraMovement?: string;
-  videoUrl?: string;
-}
-
-export interface AudioNodeData extends BaseNodeData {
-  type: 'audio';
   script?: string;
   pauseMarkers?: number[];
   intonations?: Array<{ position: number; type: string }>;
-  audioUrl?: string;
   waveform?: number[];
+  toolType?: string;
+  config?: Record<string, unknown>;
+  color?: string;
+  locked?: boolean;
+  collapsed?: boolean;
+  notes?: string;
+  versions?: MediaVersion[];
+  shots?: Shot[];
+  sequence?: string[];
+  trimStart?: number;
+  trimEnd?: number;
+  playbackRate?: number;
+  volume?: number;
+  voice?: string;
+  pitch?: number;
 }
-
-export interface ScriptNodeData extends BaseNodeData {
-  type: 'script';
-  prompt?: string;
-  model?: string;
-  output?: string;
-}
-
-export interface ToolNodeData extends BaseNodeData {
-  type: 'tool';
-  toolType?: 'character-turnaround' | 'multi-angle-grid' | 'story-grid';
-  config?: Record<string, any>;
-}
-
-export type CustomNodeData =
-  | TextNodeData
-  | ImageNodeData
-  | VideoNodeData
-  | AudioNodeData
-  | ScriptNodeData
-  | ToolNodeData;
-
-export type CustomNode = Node<CustomNodeData>;
+export type TextNodeData = CustomNodeData;
+export type ImageNodeData = CustomNodeData;
+export type VideoNodeData = CustomNodeData;
+export type AudioNodeData = CustomNodeData;
+export type ScriptNodeData = CustomNodeData;
+export type ToolNodeData = CustomNodeData;
+export type CustomNode = Node<CustomNodeData, NodeType>;
 export type CustomEdge = Edge;

@@ -1,0 +1,152 @@
+{
+  "name": "暮色来信 · 创作工作台",
+  "nodes": [
+    {
+      "id": "idea",
+      "type": "text",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "style": {
+        "width": 340
+      },
+      "data": {
+        "type": "text",
+        "label": "01 · 故事的起点",
+        "createdAt": 1796110067106,
+        "updatedAt": 1796110067106,
+        "customText": "一封寄给未来的信\n\n暮色、湖畔、群山，与一个等待被讲述的故事。\n\n关键词：回望 / 重逢 / 温柔\n视觉：低饱和紫，暖色月光\n节奏：安静、缓慢、有呼吸感"
+      }
+    },
+    {
+      "id": "reference",
+      "type": "image",
+      "position": {
+        "x": 440,
+        "y": 0
+      },
+      "style": {
+        "width": 340
+      },
+      "data": {
+        "type": "image",
+        "label": "02 · 氛围参考",
+        "createdAt": 1796110067106,
+        "updatedAt": 1796110067106,
+        "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgOTYwIDYwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzNlM2Q3MyIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjYjQ3YzliIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWJiYzlhIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imxha2UiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzc3NmI5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1MmY0YiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaWRnZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNmU2NThiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDI0NjY3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDk2MHY2MDBIMHoiLz48Y2lyY2xlIGN4PSI2NzAiIGN5PSIxODAiIHI9IjY2IiBmaWxsPSIjZjRkYmJjIi8+PHBhdGggZmlsbD0iIzhmNzI5MiIgZD0iTTAgMzEwIDE0MCAxOTAgMjQwIDI4NSAzOTAgMTI1IDU0MCAyOTAgNjgwIDIzNSA4MTAgMzA0IDk2MCAyMTV2Mzg1SDBaIi8+PHBhdGggZmlsbD0idXJsKCNyaWRnZSkiIGQ9Ik0wIDM4MCAxMTAgMjkwIDI0MCAzNDUgMzkwIDIyNyA1MzAgMzYwIDcyMCAyODAgODUwIDM1NSA5NjAgMjcwdjMzMEgwWiIvPjxwYXRoIGZpbGw9InVybCgjbGFrZSkiIGQ9Ik0wIDM5OFEyNzAgMzU1IDQ4MCA0MDBUOTYwIDM5N3YyMDNIMFoiLz48cGF0aCBmaWxsPSIjMzQzYjU0IiBkPSJNMCAzNzAgMTAwIDM5OSAxOTQgNDEwIDM0MCA0MzggNDcwIDQ0NCA1MzAgNDYwIDMwMCA0NzUgMTU1IDQ0NSAwIDQzMFoiLz48cGF0aCBmaWxsPSIjMWUyYzQyIiBkPSJNOTYwIDM5MCA3OTAgNDMwIDczMCA0NTEgNjI1IDQ4MyA3NjAgNDk4IDk2MCA0NTVaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2Y5ZWEwIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii4zNSIgZD0iTTUzMCA0MjBoMjQwbS0yMDAgMjBoMTUwbS0yMDUgMjVoMjEwbS0xNjAgMjRoOTRNMTAwIDUyMGgyNDVtMjgwIDIwaDIxMCIvPjxwYXRoIGZpbGw9IiMxYTI5M2IiIGQ9Ik03MCA1ODBWMzM1aDd2MjQ1Wm0tMzgtMTgwIDQyLTk3IDQ1IDk3SDkybDQwIDY4SDE3bDQ0LTY4Wk04NzAgNjAwVjM2N2g4djIzM1ptLTM4LTE2MCA0Mi0xMDQgNDcgMTA0aC0yN2wzNiA2Mkg4MDZsNDUtNjJaIi8+PHBhdGggZmlsbD0iIzE1MjQzYSIgZD0iTTAgNTYwcTE2MC00MCAzMTAgMTB0MjUwIDAgNDAwLTV2MzVIMFoiLz48dGV4dCB4PSI0NSIgeT0iNTIiIGZpbGw9IiNlZWUzZGQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBsZXR0ZXItc3BhY2luZz0iNSI+V0hFUkUgVEhFIFNUT1JZIEJFR0lOUzwvdGV4dD48dGV4dCB4PSI0NSIgeT0iODAiIGZpbGw9IiNkN2JiY2YiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMyI+U0VTVElEIMK3IExPQ0FMIFJFRkVSRU5DRTwvdGV4dD48L3N2Zz4K",
+        "fileName": "暮色湖畔.svg",
+        "prompt": "湖畔的黄昏，远山与倒影，安静的电影构图。",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "script",
+      "type": "script",
+      "position": {
+        "x": 0,
+        "y": 385
+      },
+      "style": {
+        "width": 340
+      },
+      "data": {
+        "type": "script",
+        "label": "03 · 暮色来信",
+        "createdAt": 1796110067106,
+        "updatedAt": 1796110067106,
+        "customText": "第一场 · 湖畔 / 黄昏\n\n远山沉入暮色，湖面泛起淡紫色的光。\n女孩沿着岸边缓缓走来，停在那棵熟悉的树下。\n\n她从口袋里取出一封信，轻轻展开。\n旁白：有些故事，从一次回望开始。\n\n一阵风吹过，信纸的边角微微扬起。\n画面渐暗，留下一轮温柔的月亮。"
+      }
+    },
+    {
+      "id": "scene",
+      "type": "scene",
+      "position": {
+        "x": 440,
+        "y": 385
+      },
+      "style": {
+        "width": 340
+      },
+      "data": {
+        "type": "scene",
+        "label": "04 · 湖畔场景",
+        "createdAt": 1796110067106,
+        "updatedAt": 1796110067106,
+        "imageUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgOTYwIDYwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJza3kiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzNlM2Q3MyIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjYjQ3YzliIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZWJiYzlhIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Imxha2UiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzc3NmI5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1MmY0YiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyaWRnZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNmU2NThiIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDI0NjY3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNMCAwaDk2MHY2MDBIMHoiLz48Y2lyY2xlIGN4PSI2NzAiIGN5PSIxODAiIHI9IjY2IiBmaWxsPSIjZjRkYmJjIi8+PHBhdGggZmlsbD0iIzhmNzI5MiIgZD0iTTAgMzEwIDE0MCAxOTAgMjQwIDI4NSAzOTAgMTI1IDU0MCAyOTAgNjgwIDIzNSA4MTAgMzA0IDk2MCAyMTV2Mzg1SDBaIi8+PHBhdGggZmlsbD0idXJsKCNyaWRnZSkiIGQ9Ik0wIDM4MCAxMTAgMjkwIDI0MCAzNDUgMzkwIDIyNyA1MzAgMzYwIDcyMCAyODAgODUwIDM1NSA5NjAgMjcwdjMzMEgwWiIvPjxwYXRoIGZpbGw9InVybCgjbGFrZSkiIGQ9Ik0wIDM5OFEyNzAgMzU1IDQ4MCA0MDBUOTYwIDM5N3YyMDNIMFoiLz48cGF0aCBmaWxsPSIjMzQzYjU0IiBkPSJNMCAzNzAgMTAwIDM5OSAxOTQgNDEwIDM0MCA0MzggNDcwIDQ0NCA1MzAgNDYwIDMwMCA0NzUgMTU1IDQ0NSAwIDQzMFoiLz48cGF0aCBmaWxsPSIjMWUyYzQyIiBkPSJNOTYwIDM5MCA3OTAgNDMwIDczMCA0NTEgNjI1IDQ4MyA3NjAgNDk4IDk2MCA0NTVaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2Y5ZWEwIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9Ii4zNSIgZD0iTTUzMCA0MjBoMjQwbS0yMDAgMjBoMTUwbS0yMDUgMjVoMjEwbS0xNjAgMjRoOTRNMTAwIDUyMGgyNDVtMjgwIDIwaDIxMCIvPjxwYXRoIGZpbGw9IiMxYTI5M2IiIGQ9Ik03MCA1ODBWMzM1aDd2MjQ1Wm0tMzgtMTgwIDQyLTk3IDQ1IDk3SDkybDQwIDY4SDE3bDQ0LTY4Wk04NzAgNjAwVjM2N2g4djIzM1ptLTM4LTE2MCA0Mi0xMDQgNDcgMTA0aC0yN2wzNiA2Mkg4MDZsNDUtNjJaIi8+PHBhdGggZmlsbD0iIzE1MjQzYSIgZD0iTTAgNTYwcTE2MC00MCAzMTAgMTB0MjUwIDAgNDAwLTV2MzVIMFoiLz48dGV4dCB4PSI0NSIgeT0iNTIiIGZpbGw9IiNlZWUzZGQiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBsZXR0ZXItc3BhY2luZz0iNSI+V0hFUkUgVEhFIFNUT1JZIEJFR0lOUzwvdGV4dD48dGV4dCB4PSI0NSIgeT0iODAiIGZpbGw9IiNkN2JiY2YiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwIiBsZXR0ZXItc3BhY2luZz0iMyI+U0VTVElEIMK3IExPQ0FMIFJFRkVSRU5DRTwvdGV4dD48L3N2Zz4K",
+        "prompt": "傍晚的湖泊，远山、月亮、松树，柔和的紫色与暖黄色。",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "shots",
+      "type": "storyboard",
+      "position": {
+        "x": 880,
+        "y": 0
+      },
+      "style": {
+        "width": 680
+      },
+      "data": {
+        "type": "storyboard",
+        "label": "05 · 镜头叙事",
+        "createdAt": 1796110067106,
+        "updatedAt": 1796110067106,
+        "shots": [
+          {
+            "id": "s1",
+            "title": "镜头 01",
+            "description": "暮色落下，群山在湖中投下安静的倒影。远处的一盏灯亮了。",
+            "dialogue": "有些故事，从一次回望开始。",
+            "duration": 5,
+            "camera": "远景"
+          },
+          {
+            "id": "s2",
+            "title": "镜头 02",
+            "description": "女孩站在岸边，打开一封写给未来的信。",
+            "dialogue": "如果你也看见这片晚霞……",
+            "duration": 4,
+            "camera": "中景"
+          },
+          {
+            "id": "s3",
+            "title": "镜头 03",
+            "description": "信纸上的字迹特写，晚风轻轻吹起纸角。",
+            "dialogue": "请记得，我们曾在这里相遇。",
+            "duration": 3,
+            "camera": "特写"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "idea",
+      "target": "reference"
+    },
+    {
+      "id": "e2",
+      "source": "idea",
+      "target": "script"
+    },
+    {
+      "id": "e3",
+      "source": "reference",
+      "target": "scene"
+    },
+    {
+      "id": "e4",
+      "source": "script",
+      "target": "shots"
+    },
+    {
+      "id": "e5",
+      "source": "scene",
+      "target": "shots"
+    }
+  ]
+}

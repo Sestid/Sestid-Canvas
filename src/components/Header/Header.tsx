@@ -1,179 +1,248 @@
-import { observer } from 'mobx-react-lite';
-import { canvasStore } from '@/stores/canvasStore';
-import { App } from 'antd';
+import { useRef, useState } from "react";
+import { observer } from "mobx-react-lite";
+import { App } from "antd";
+import toast from "react-hot-toast";
 import {
-  Save,
-  Undo2,
-  Redo2,
-  Play,
+  ArrowUpRight,
+  ChevronDown,
   Download,
-  Settings,
-  User,
-  Sparkles
-} from 'lucide-react';
-import { motion } from 'framer-motion';
-import SaveStatus from './SaveStatus';
-
+  FolderOpen,
+  Redo2,
+  Save,
+  Search,
+  Undo2,
+  Upload,
+  Layers,
+  Check,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
+import { canvasStore } from "@/stores/canvasStore";
+import { uiStore } from "@/stores/uiStore";
+import { downloadJSON } from "@/lib/files";
+export const IconButton = ({
+  label,
+  children,
+  onClick,
+  disabled = false,
+  active = false,
+}: {
+  label: string;
+  children: React.ReactNode;
+  onClick: () => void;
+  disabled?: boolean;
+  active?: boolean;
+}) => (
+  <button
+    className={`icon-button ${active ? "active" : ""}`}
+    title={label}
+    aria-label={label}
+    onClick={onClick}
+    disabled={disabled}
+  >
+    {children}
+  </button>
+);
 const Header = observer(() => {
-  const { message } = App.useApp();
-
-  const handleSave = async () => {
+  const { modal } = App.useApp();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [menu, setMenu] = useState(false);
+  const save = () => {
+    void canvasStore
+      .saveToStorage()
+      .then(() => toast.success("已保存到本机"))
+      .catch((error) => toast.error(error.message));
+  };
+  const importFile = async (file?: File) => {
+    if (!file) return;
     try {
-      await canvasStore.saveToStorage();
-      message.success('保存成功！');
+      const data = JSON.parse(await file.text());
+      canvasStore.validateImport(data);
+      const dialog = modal.confirm({
+        title: "导入画布",
+        content:
+          "可将文件添加到当前画布，或替换当前内容。替换前会保存一份快照。",
+        okText: "添加到当前画布",
+        cancelText: "取消",
+        footer: (_, { OkBtn, CancelBtn }) => (
+          <>
+            <CancelBtn />
+            <button
+              className="button"
+              onClick={() => {
+                uiStore.focus(canvasStore.importCanvas(data, true));
+                dialog.destroy();
+              }}
+            >
+              替换当前画布
+            </button>
+            <OkBtn />
+          </>
+        ),
+        onOk: () => {
+          uiStore.focus(canvasStore.importCanvas(data, false, uiStore.center));
+        },
+      });
     } catch (error) {
-      message.error('保存失败，请重试');
+      toast.error(error instanceof Error ? error.message : "无法导入此文件");
     }
   };
-
-  const handleExport = () => {
-    try {
-      // 导出为 JSON 文件
-      const state = {
-        nodes: canvasStore.nodes,
-        edges: canvasStore.edges,
-        selectedNodeId: canvasStore.selectedNodeId,
-        exportedAt: new Date().toISOString(),
-      };
-
-      const dataStr = JSON.stringify(state, null, 2);
-      const dataBlob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(dataBlob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `ai-canvas-${Date.now()}.json`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
-      message.success('导出成功！');
-    } catch (error) {
-      message.error('导出失败，请重试');
-    }
-  };
-
-  const handleRun = () => {
-    // TODO: 实现运行功能
-    message.info('运行功能开发中...');
-  };
-
   return (
-    <header className="h-16 bg-dark-900/80 backdrop-blur-xl border-b border-dark-700/50 flex items-center justify-between px-6 relative z-50">
-      {/* 左侧：Logo & 项目名称 */}
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-purple flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-white" />
-          </div>
-          <span className="text-xl font-semibold text-white">AI Canvas</span>
-        </div>
-
-        <div className="h-6 w-px bg-dark-700" />
-
+    <header className="workspace-header">
+      <div className="brand">
+        <span className="brand-mark">
+          <Layers size={21} />
+        </span>
+        <span>
+          SESTID<span className="brand-sub">CANVAS</span>
+        </span>
+      </div>
+      <span className="header-divider" />
+      <div className="project-name">
         <input
-          type="text"
-          defaultValue="未命名项目"
-          className="bg-transparent text-dark-200 text-sm px-2 py-1 rounded hover:bg-dark-800/50 focus:bg-dark-800 focus:outline-none focus:ring-1 focus:ring-primary-500/50 transition-all"
+          aria-label="画布名称"
+          value={canvasStore.name}
+          onChange={(event) => canvasStore.rename(event.target.value)}
+          placeholder="未命名画布"
         />
-      </div>
-
-      {/* 中间：操作按钮 */}
-      <div className="flex items-center gap-2">
-        <SaveStatus />
-
-        <div className="h-6 w-px bg-dark-700 mx-2" />
-
-        {/* 保存按钮 */}
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={handleSave}
-          className="px-4 py-2 rounded-lg bg-dark-800/50 text-white text-sm font-medium flex items-center gap-2 hover:bg-dark-700/50 transition-all border border-dark-700/50 hover:border-primary-500/50"
+        <button
+          className="icon-button"
+          title="本地项目"
+          aria-label="本地项目"
+          onClick={() => uiStore.openPanel("projects")}
         >
-          <Save className="w-4 h-4" />
-          保存
-        </motion.button>
-
-        <ActionButton
-          icon={<Undo2 className="w-4 h-4" />}
-          tooltip="撤销 (⌘Z)"
-          onClick={() => {}}
-          disabled={true}
-        />
-
-        <ActionButton
-          icon={<Redo2 className="w-4 h-4" />}
-          tooltip="重做 (⌘⇧Z)"
-          onClick={() => {}}
-          disabled={true}
-        />
-
-        <div className="h-6 w-px bg-dark-700 mx-2" />
-
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={handleRun}
-          className="px-4 py-2 rounded-lg bg-gradient-to-r from-primary-500 to-primary-600 text-white text-sm font-medium flex items-center gap-2 hover:from-primary-600 hover:to-primary-700 transition-all shadow-lg shadow-primary-500/20"
-        >
-          <Play className="w-4 h-4" />
-          运行
-        </motion.button>
-
-        <ActionButton
-          icon={<Download className="w-4 h-4" />}
-          tooltip="导出"
-          onClick={handleExport}
-        />
+          <ChevronDown size={15} />
+        </button>
       </div>
-
-      {/* 右侧：用户 & 设置 */}
-      <div className="flex items-center gap-2">
-        <ActionButton
-          icon={<Settings className="w-4 h-4" />}
-          tooltip="设置"
-          onClick={() => {}}
-        />
-
-        <div className="h-6 w-px bg-dark-700 mx-2" />
-
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="w-8 h-8 rounded-full bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center text-white text-sm font-medium shadow-lg"
-        >
-          <User className="w-4 h-4" />
-        </motion.button>
+      <div
+        className="save-indicator"
+        title={
+          canvasStore.saveError || "数据仅保存在当前浏览器，可导出文件备份"
+        }
+      >
+        {canvasStore.saveError ? (
+          <>
+            <AlertCircle size={13} />
+            <span className="error-text">保存失败，请导出备份</span>
+          </>
+        ) : canvasStore.isSaving ? (
+          <>
+            <Loader2 size={13} className="spin" />
+            保存中
+          </>
+        ) : (
+          <>
+            <Check size={13} />
+            <span>{canvasStore.dirty ? "等待保存" : "已保存到本地"}</span>
+          </>
+        )}
       </div>
+      <div className="header-actions">
+        <IconButton label="搜索命令 ⌘K" onClick={uiStore.openCommandPalette}>
+          <Search size={17} />
+        </IconButton>
+        <span className="header-divider" />
+        <IconButton
+          label="撤销 ⌘Z"
+          disabled={!canvasStore.canUndo}
+          onClick={canvasStore.undo}
+        >
+          <Undo2 size={17} />
+        </IconButton>
+        <IconButton
+          label="重做 ⌘⇧Z"
+          disabled={!canvasStore.canRedo}
+          onClick={canvasStore.redo}
+        >
+          <Redo2 size={17} />
+        </IconButton>
+        <IconButton label="保存 ⌘S" onClick={save}>
+          <Save size={17} />
+        </IconButton>
+        <div className="export-container">
+          <button
+            className="button export-button"
+            onClick={() => setMenu(!menu)}
+          >
+            <ArrowUpRight size={15} /> 导入 / 导出 <ChevronDown size={13} />
+          </button>
+          {menu && (
+            <>
+              <button
+                className="dismiss-layer"
+                aria-label="关闭文件菜单"
+                onClick={() => setMenu(false)}
+              />
+              <div className="dropdown file-menu">
+                <button
+                  onClick={() => {
+                    fileInput.current?.click();
+                    setMenu(false);
+                  }}
+                >
+                  <Upload size={15} />
+                  导入画布 JSON
+                </button>
+                <button
+                  onClick={() => {
+                    downloadJSON(
+                      canvasStore.exportCanvas(),
+                      `${canvasStore.name || "画布"}.json`,
+                    );
+                    setMenu(false);
+                  }}
+                >
+                  <Download size={15} />
+                  导出完整画布
+                </button>
+                <button
+                  disabled={!canvasStore.selectedNodes.length}
+                  onClick={() => {
+                    downloadJSON(
+                      canvasStore.exportCanvas(true),
+                      "所选节点.json",
+                    );
+                    setMenu(false);
+                  }}
+                >
+                  <Download size={15} />
+                  导出所选节点
+                </button>
+                <button
+                  onClick={() => {
+                    canvasStore.saveVersion();
+                    toast.success("已创建画布快照");
+                    setMenu(false);
+                  }}
+                >
+                  <Save size={15} />
+                  创建快照
+                </button>
+                <button
+                  onClick={() => {
+                    uiStore.openPanel("projects");
+                    setMenu(false);
+                  }}
+                >
+                  <FolderOpen size={15} />
+                  本地项目
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+      <input
+        ref={fileInput}
+        type="file"
+        accept=".json,application/json"
+        hidden
+        onChange={(event) => {
+          void importFile(event.target.files?.[0]);
+          event.target.value = "";
+        }}
+      />
     </header>
   );
 });
-
-interface ActionButtonProps {
-  icon: React.ReactNode;
-  tooltip: string;
-  onClick: () => void;
-  disabled?: boolean;
-}
-
-const ActionButton: React.FC<ActionButtonProps> = ({ icon, tooltip, onClick, disabled }) => {
-  return (
-    <motion.button
-      whileHover={!disabled ? { scale: 1.05, backgroundColor: 'rgba(58, 58, 69, 0.5)' } : {}}
-      whileTap={!disabled ? { scale: 0.95 } : {}}
-      onClick={onClick}
-      disabled={disabled}
-      title={tooltip}
-      className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all ${
-        disabled
-          ? 'text-dark-600 cursor-not-allowed'
-          : 'text-dark-300 hover:text-white hover:bg-dark-800/50'
-      }`}
-    >
-      {icon}
-    </motion.button>
-  );
-};
-
 export default Header;
